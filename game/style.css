@@ -1,0 +1,48 @@
+/* NINTH BELL page shell: the game is one 1280x720 canvas, centred and
+   scaled to the window while keeping its aspect ratio. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #17131f;
+  color: #e8dcc0;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  min-height: 100vh;
+}
+
+#stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 12px;
+  background:
+    radial-gradient(1100px 520px at 50% -10%, #463a5e 0%, transparent 60%),
+    radial-gradient(900px 500px at 85% 110%, #5e3a2b 0%, transparent 55%),
+    #17131f;
+}
+
+#game {
+  width: min(1280px, 100%);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 2px #4a3f63;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#fallback {
+  max-width: 720px;
+  text-align: center;
+  color: #c9b992;
+  font-size: 14px;
+  margin: 10px 0 0;
+}
+
+/* The fallback note only matters if the canvas never starts. */
+#stage:has(#game) #fallback { display: none; }
